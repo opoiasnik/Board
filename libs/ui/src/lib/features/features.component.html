@@ -1,0 +1,12 @@
+<section class="features">
+  <div class="features__container">
+    <h2 class="features__title">Why Use This Dashboard?</h2>
+    <div class="features__grid">
+      <div class="features__item" *ngFor="let feature of features">
+        <div class="features__icon">{{ feature.icon }}</div>
+        <h3 class="features__item-title">{{ feature.title }}</h3>
+        <p class="features__item-description">{{ feature.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>

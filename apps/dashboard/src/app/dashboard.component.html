@@ -1,0 +1,71 @@
+<section *ngIf="summary as s">
+  <div class="cards-grid">
+    <div class="card card--accent">
+      <div class="card__label">Total Premium</div>
+      <div class="card__value">{{ s.totalPremium | number: '1.0-0' }} €</div>
+      <div class="card__trend" [class.card__trend--down]="s.premiumChange < 0">
+        {{ s.premiumChange }}% vs last month
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__label">Open Claims</div>
+      <div class="card__value">{{ s.openClaims }}</div>
+      <div class="card__trend" [class.card__trend--down]="s.claimsChange > 0">
+        {{ s.claimsChange }}% change
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card__label">Active Policies</div>
+      <div class="card__value">{{ s.activePolicies | number: '1.0-0' }}</div>
+      <div class="card__trend">Renewal rate: {{ s.renewalRate }}%</div>
+    </div>
+
+    <div class="card">
+      <div class="card__label">NPS Score</div>
+      <div class="card__value">{{ s.npsScore }}</div>
+      <div class="card__trend">Customer satisfaction</div>
+    </div>
+  </div>
+
+  <h2 class="section-heading">Recent Activity</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of s.recent">
+        <td>{{ item.customer }}</td>
+        <td>{{ item.type }}</td>
+        <td>{{ item.amount | currency: 'EUR' }}</td>
+        <td>
+          <span
+            class="badge"
+            [ngClass]="{
+              'badge--success': item.status === 'Approved',
+              'badge--warning': item.status === 'Pending',
+              'badge--danger': item.status === 'Rejected'
+            }"
+          >
+            <span
+              class="status-dot"
+              [ngClass]="{
+                'status-dot--success': item.status === 'Approved',
+                'status-dot--warning': item.status === 'Pending',
+                'status-dot--danger': item.status === 'Rejected'
+              }"
+            ></span>
+            {{ item.status }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+

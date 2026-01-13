@@ -1,0 +1,36 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar__brand">Enterprise Dashboard</div>
+    <nav class="sidebar__nav">
+      <a class="sidebar__link" routerLink="/" routerLinkActive="sidebar__link--active" [routerLinkActiveOptions]="{ exact: true }">
+        Overview
+      </a>
+      <a class="sidebar__link" routerLink="/billing" routerLinkActive="sidebar__link--active">
+        Billing
+      </a>
+      <a class="sidebar__link" routerLink="/claims" routerLinkActive="sidebar__link--active">
+        Claims
+      </a>
+      <a class="sidebar__link" routerLink="/crm" routerLinkActive="sidebar__link--active">
+        CRM
+      </a>
+      <a class="sidebar__link" routerLink="/reports" routerLinkActive="sidebar__link--active">
+        Reports
+      </a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar__title">Control Center</div>
+      <div class="topbar__actions">
+        <span class="topbar__user">Logged in as {{ username }}</span>
+        <button class="topbar__button" (click)="logout()">Logout</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
